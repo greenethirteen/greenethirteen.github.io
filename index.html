@@ -123,7 +123,7 @@
     </div>
 
     <ul class="apps">
-      <li class="app"><span class="top">Top 10 in Bahrain</span><img src="img/sojobless.png" alt=""><b>So Jobless BH</b><span>4,000+ downloads</span></li>
+      <li class="app"><a class="cover store" href="https://play.google.com/store/apps/details?id=com.sojobless" data-ios="https://apps.apple.com/bh/app/id1608216701" target="_blank" rel="noopener" aria-label="Get So Jobless BH"></a><span class="top">Top 10 in Bahrain</span><img src="img/sojobless.png" alt=""><b>So Jobless BH<span class="go">↗</span></b><span>4,000+ downloads</span></li>
       <li class="app"><a class="cover" href="https://sidekick-os.online/" target="_blank" rel="noopener" aria-label="Sidekick website"></a><span class="top">Setapp pick</span><img src="img/sidekick.png" alt=""><b>Sidekick<span class="go">↗</span></b><span>AI agent · 1,000+ users</span></li>
       <li class="app"><span class="top">Top 10 in Bahrain</span><img src="img/runbh.png" alt=""><b>Run BH</b><span>Running · Bahrain</span></li>
       <li class="app"><img src="img/punchbook.png" alt=""><b>Punchbook</b><span>Food pickup · Sri Lanka</span></li>
@@ -135,6 +135,10 @@
 <script>
   const EMAIL = "a.farouk9@gmail.com";
   document.querySelectorAll(".mail").forEach(a => a.href = "mailto:" + EMAIL);
+
+  // store links: App Store on Apple devices, Google Play everywhere else
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (apple) document.querySelectorAll("a.store[data-ios]").forEach(a => a.href = a.dataset.ios);
 
   const root = document.documentElement;
   document.getElementById("theme").onclick = () => {
